@@ -1,0 +1,12 @@
+{
+  "rules": {
+    ".read": "auth.uid === 'YGsUvq6qWvOZzlsYnWuNf74uw4x1'",
+    ".write": "auth.uid === 'YGsUvq6qWvOZzlsYnWuNf74uw4x1'",
+    "withdrawals": {
+      ".indexOn": ["userId"]
+    },
+    "ad_tokens": {
+      ".indexOn": ["startedAt"]
+    }
+  }
+}

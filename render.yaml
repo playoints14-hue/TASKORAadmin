@@ -1,0 +1,39 @@
+# Render Blueprint — three SEPARATE hosts: API/bot server, user panel, admin panel
+services:
+  - type: web
+    name: bdpay-server
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - { key: BOT_TOKEN, sync: false }
+      - { key: FIREBASE_DATABASE_URL, sync: false }
+      - { key: FIREBASE_SERVICE_ACCOUNT, sync: false }
+      - { key: WEBHOOK_SECRET, generateValue: true }
+      - { key: USER_PANEL_URL, value: "https://taskora-xhym.onrender.com" }
+      - { key: ADMIN_PANEL_URL, value: "https://taskoraadmin.onrender.com" }
+      - { key: ADMIN_IDS, sync: false }
+
+  - type: web
+    name: taskora
+    runtime: node
+    rootDir: user-panel
+    plan: free
+    buildCommand: echo ok
+    startCommand: npx --yes serve@14 -s . -l $PORT
+    envVars:
+      - { key: NODE_VERSION, value: "20" }
+
+  - type: web
+    name: taskoraadmin
+    runtime: static
+    rootDir: admin-panel
+    buildCommand: echo ok
+    staticPublishPath: .
+    headers:
+      - { path: /*, name: X-Frame-Options, value: DENY }
+      - { path: /*, name: X-Content-Type-Options, value: nosniff }
+      - { path: /*, name: Referrer-Policy, value: no-referrer }
